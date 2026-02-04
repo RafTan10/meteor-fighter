@@ -1,20 +1,55 @@
-[gd_scene load_steps=8 format=3 uid="uid://ce323cvne5d5y"]
+[gd_scene load_steps=11 format=3 uid="uid://ce323cvne5d5y"]
 
 [ext_resource type="Script" uid="uid://xgw0x33trjr" path="res://scene.gd" id="1_ulcgi"]
-[ext_resource type="Texture2D" uid="uid://5hv6mwx44bph" path="res://SpaceShooterPack/PNG/bg.png" id="2_ni31j"]
 [ext_resource type="PackedScene" uid="uid://comurc3y685q1" path="res://ships.tscn" id="2_nxogm"]
 [ext_resource type="Script" uid="uid://cvoxbggesmlod" path="res://meteor_spawner.gd" id="3_u3cyc"]
 [ext_resource type="PackedScene" uid="uid://btiok0kln5k0x" path="res://laser.tscn" id="3_y2354"]
 [ext_resource type="Script" uid="uid://dp4jp3lgnhf33" path="res://screen_ui.gd" id="4_m7jmp"]
 [ext_resource type="PackedScene" uid="uid://d127gbuoyi8ip" path="res://meteor.tscn" id="5_ni31j"]
+[ext_resource type="Script" uid="uid://cxhe2t7qeyi8t" path="res://parallax_background.gd" id="8_73fnb"]
+[ext_resource type="Texture2D" uid="uid://cm6r0ulpcc2bv" path="res://space bg/spaceBG.jpg" id="9_5juve"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ni31j"]
+size = Vector2(1088.5, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xlvrw"]
+size = Vector2(727, 39.500015)
 
 [node name="scene" type="Node2D"]
 script = ExtResource("1_ulcgi")
 
-[node name="Bg" type="Sprite2D" parent="."]
-position = Vector2(541.125, 443)
-scale = Vector2(1.0917499, 0.88)
-texture = ExtResource("2_ni31j")
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+script = ExtResource("8_73fnb")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 720)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_repeat = 2
+position = Vector2(549, 364)
+texture = ExtResource("9_5juve")
+
+[node name="ScreenBoundary" type="StaticBody2D" parent="."]
+position = Vector2(160, 125)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScreenBoundary"]
+position = Vector2(385, -154)
+shape = SubResource("RectangleShape2D_ni31j")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ScreenBoundary"]
+position = Vector2(384, 633)
+shape = SubResource("RectangleShape2D_ni31j")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ScreenBoundary"]
+position = Vector2(-178, 225)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_xlvrw")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="ScreenBoundary"]
+position = Vector2(950, 224)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_xlvrw")
 
 [node name="ships" parent="." instance=ExtResource("2_nxogm")]
 position = Vector2(521, 516)
@@ -59,5 +94,3 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

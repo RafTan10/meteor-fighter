@@ -4,7 +4,7 @@ extends Node2D
 
 # ---------------- CONFIG ----------------
 @export var meteor_scene: PackedScene
-@export var spawn_interval := 1.5
+@export var spawn_interval := 0.5
 @export var min_spawn_x := 50
 @export var max_spawn_x := 1030
 @export var spawn_y := -50
