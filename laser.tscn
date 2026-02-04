@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://btiok0kln5k0x"]
+
+[ext_resource type="Script" uid="uid://dck2p2mnm3e86" path="res://laser.gd" id="1_6vqwg"]
+[ext_resource type="Texture2D" uid="uid://27ftau2gbsti" path="res://SpaceShooterPack/PNG/laser-1.png" id="1_fn5yt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6vqwg"]
+radius = 6.0
+height = 70.0
+
+[node name="laser" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_6vqwg")
+speed = 400
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("1_fn5yt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 10)
+shape = SubResource("CapsuleShape2D_6vqwg")

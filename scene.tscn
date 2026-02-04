@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://ce323cvne5d5y"]
+
+[ext_resource type="Script" uid="uid://xgw0x33trjr" path="res://scene.gd" id="1_ulcgi"]
+[ext_resource type="Texture2D" uid="uid://5hv6mwx44bph" path="res://SpaceShooterPack/PNG/bg.png" id="2_ni31j"]
+[ext_resource type="PackedScene" uid="uid://comurc3y685q1" path="res://ships.tscn" id="2_nxogm"]
+[ext_resource type="Script" uid="uid://cvoxbggesmlod" path="res://meteor_spawner.gd" id="3_u3cyc"]
+[ext_resource type="PackedScene" uid="uid://btiok0kln5k0x" path="res://laser.tscn" id="3_y2354"]
+[ext_resource type="Script" uid="uid://dp4jp3lgnhf33" path="res://screen_ui.gd" id="4_m7jmp"]
+[ext_resource type="PackedScene" uid="uid://d127gbuoyi8ip" path="res://meteor.tscn" id="5_ni31j"]
+
+[node name="scene" type="Node2D"]
+script = ExtResource("1_ulcgi")
+
+[node name="Bg" type="Sprite2D" parent="."]
+position = Vector2(541.125, 443)
+scale = Vector2(1.0917499, 0.88)
+texture = ExtResource("2_ni31j")
+
+[node name="ships" parent="." instance=ExtResource("2_nxogm")]
+position = Vector2(521, 516)
+laser_scene = ExtResource("3_y2354")
+
+[node name="MeteorSpawner" type="Node2D" parent="."]
+script = ExtResource("3_u3cyc")
+meteor_scene = ExtResource("5_ni31j")
+
+[node name="SpawnTimer" type="Timer" parent="MeteorSpawner"]
+
+[node name="GameTimer" type="Timer" parent="."]
+wait_time = 30.0
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="screen_ui" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_m7jmp")
+
+[node name="StartText" type="Label" parent="CanvasLayer/screen_ui"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/screen_ui"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HeartsContainer" type="HBoxContainer" parent="CanvasLayer/screen_ui"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="game_over" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://21t8yfiaydgx"]
+
+[node name="screen_UI"]
+
+[node name="MarginContainer" parent="." index="0"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23.0
+offset_right = 23.0
+grow_horizontal = 2
+
+[node name="Label" parent="MarginContainer" index="0"]
+size_flags_horizontal = 4

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://comurc3y685q1"]
+
+[ext_resource type="Script" uid="uid://bqdyf8rjmle5i" path="res://ships.gd" id="1_73a85"]
+[ext_resource type="Texture2D" uid="uid://01d0nfdq0ixv" path="res://Spaceship Pack/ship_2.png" id="1_vpkeb"]
+
+[node name="ships" type="CharacterBody2D"]
+collision_mask = 6
+script = ExtResource("1_73a85")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(1.8750004, 1.6312505)
+texture = ExtResource("1_vpkeb")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(1, 3)
+polygon = PackedVector2Array(-1, -41, 12, -26, 35, 7, 36, 18, 31, 21, 29, 28, 19, 29, 19, 22, 14, 19, 7, 29, 7, 35, -6, 35, -9, 28, -14, 22, -19, 22, -20, 28, -29, 29, -30, 20, -35, 17, -37, 10)
+
+[node name="laserstartPos" type="Node2D" parent="."]
+position = Vector2(0, -60)
+
+[node name="laser_timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="laser_timer" to="." method="_on_laser_timer_timeout"]

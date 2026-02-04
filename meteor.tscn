@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://d127gbuoyi8ip"]
+
+[ext_resource type="Texture2D" uid="uid://cimvkq2da02ha" path="res://SpaceShooterPack/PNG/large-A.png" id="1_n51xl"]
+[ext_resource type="Script" uid="uid://dtqp0ml353bbn" path="res://meteor.gd" id="1_ohe0j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n51xl"]
+radius = 33.13608
+
+[node name="meteor" type="Area2D"]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_ohe0j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(74, 48.721306)
+scale = Vector2(0.3645833, 0.37857014)
+texture = ExtResource("1_n51xl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(74, 50)
+shape = SubResource("CircleShape2D_n51xl")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
